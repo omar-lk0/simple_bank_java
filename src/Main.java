@@ -1,81 +1,93 @@
+import java.math.BigDecimal;
 import java.util.Scanner;
 
-public class Main{
+public class Main {
+    private static final Scanner scanner = new Scanner(System.in);
+    private static final BankAccount account = new BankAccount();
 
-    static Scanner scanner = new Scanner(System.in);
     public static void main(String[] args) {
-        // Banking system
-
-        // declare variables
-
-        double balance = 0;
         boolean isRunning = true;
-        int choice;
 
         while (isRunning) {
-            //display menu
-            System.out.println("-----------------------");
-            System.out.println("Banking System By Omar");
-            System.out.println("1. Show Balance");
-            System.out.println("2. Deposit");
-            System.out.println("3. Withdraw");
-            System.out.println("4. Exit");
-            System.out.println("-----------------------");
-
-            System.out.print("Enter your choice (1-4): ");
-            choice = scanner.nextInt();
-
-            switch(choice){
-                case 1 -> showBalance(balance);
-                case 2 -> balance = balance + deposit();
-                case 3 -> balance = balance - withdraw(balance);
-                case 4 -> isRunning = false;
-                default -> System.out.println("Invalid choice");
+            printMenu();
+            switch (readLine("Enter your choice (1-5): ")) {
+                case "1" -> showBalance();
+                case "2" -> deposit();
+                case "3" -> withdraw();
+                case "4" -> showHistory();
+                case "5" -> isRunning = false;
+                default -> System.out.println("Invalid choice.");
             }
-            System.out.println("Thank you! have a nice day!");
-
-
         }
+
+        System.out.println("Thank you! Have a nice day!");
         scanner.close();
-
-
-
-
     }
-    static void showBalance(double balance){
-        System.out.printf("Your balance: $%f\n", balance);
+
+    private static void printMenu() {
+        System.out.println("-----------------------");
+        System.out.println("Banking System by Omar");
+        System.out.println("1. Show balance");
+        System.out.println("2. Deposit");
+        System.out.println("3. Withdraw");
+        System.out.println("4. Transaction history");
+        System.out.println("5. Exit");
+        System.out.println("-----------------------");
     }
-    static double deposit(){
-        double amount;
-        System.out.print("Enter an amount to be deposited: ");
-        amount = scanner.nextDouble();
 
-        if (amount < 0) {
-            System.out.println("Amount cant be negative");
-        }
-        else{
-            return amount;
-        }
-
-
-        return 0;
+    private static void showBalance() {
+        System.out.println("Your balance: $" + account.getBalance().setScale(2));
     }
-    static double withdraw(double balance) {
-        double amount;
-        System.out.println("Enter money to withdraw: ");
-        amount = scanner.nextDouble();
 
-        if (amount > balance) {
-            System.out.print("Not enough money");
-            return 0;
+    private static void showHistory() {
+        if (account.getHistory().isEmpty()) {
+            System.out.println("No transactions yet.");
+        } else {
+            account.getHistory().forEach(System.out::println);
         }
-        else if(amount < 0){
-            System.out.println("amount cant be negative");
-            return 0;
+    }
+
+    private static void deposit() {
+        BigDecimal amount = readAmount("Enter an amount to deposit: ");
+        if (amount == null) {
+            return;
         }
-        else{
-            return amount;
+        if (account.deposit(amount)) {
+            System.out.println("Deposit successful.");
+        } else {
+            System.out.println("Amount must be greater than zero.");
         }
+    }
+
+    private static void withdraw() {
+        BigDecimal amount = readAmount("Enter an amount to withdraw: ");
+        if (amount == null) {
+            return;
+        }
+        if (account.withdraw(amount)) {
+            System.out.println("Withdrawal successful.");
+        } else {
+            System.out.println("Amount must be greater than zero and not more than your balance.");
+        }
+    }
+
+    // Returns null if the input is not a valid amount of money
+    private static BigDecimal readAmount(String prompt) {
+        try {
+            BigDecimal amount = new BigDecimal(readLine(prompt));
+            if (amount.scale() >= 0 && amount.scale() <= 2) {
+                return amount;
+            }
+        } catch (NumberFormatException e) {
+            // handled by the message below
+        }
+        System.out.println("Please enter a number with at most 2 decimals, e.g. 25.50");
+        return null;
+    }
+
+    private static String readLine(String prompt) {
+        System.out.print(prompt);
+        // "5" exits cleanly if the input stream ends
+        return scanner.hasNextLine() ? scanner.nextLine().trim() : "5";
     }
 }
-
