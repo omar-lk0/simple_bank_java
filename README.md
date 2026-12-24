@@ -1,6 +1,5 @@
 # Simple Bank (Java)
 
-![Tests](https://github.com/omar-lk0/simple_bank_java/actions/workflows/tests.yml/badge.svg)
 
 A console banking application written in Java. It manages a single account from a text menu.
 
@@ -17,16 +16,10 @@ JDK 17 or newer (Maven is only needed for the tests)
 
 ## Run
 ```bash
-git clone https://github.com/omar-lk0/simple_bank_java.git
-cd simple_bank_java
 javac -d out src/main/java/*.java
 java -cp out Main
 ```
 
-## Test
-```bash
-mvn test
-```
 
 ## Project structure
 - `src/main/java/Main.java`: menu and user input
