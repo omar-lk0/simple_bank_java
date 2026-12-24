@@ -1,7 +1,7 @@
 # Simple Bank (Java)
 
 
-A console banking application written in Java. It manages a single account from a text menu.
+A console banking application written in Java. It manages a single account from a text menu. needs JDK 17+
 
 ## Features
 - Show the current balance
@@ -10,9 +10,6 @@ A console banking application written in Java. It manages a single account from 
 - Unit tests with JUnit 5, run automatically by GitHub Actions
 - Rejects invalid input, negative amounts and overdrafts
 - Uses `BigDecimal` to avoid floating-point rounding errors with money
-
-## Requirements
-JDK 17 or newer (Maven is only needed for the tests)
 
 ## Run
 ```bash
@@ -24,7 +21,6 @@ java -cp out Main
 ## Project structure
 - `src/main/java/Main.java`: menu and user input
 - `src/main/java/BankAccount.java`: balance, rules and history
-- `src/test/java/BankAccountTest.java`: unit tests
 
 ## Limitations
 The balance is kept in memory, so it resets when the program closes.
